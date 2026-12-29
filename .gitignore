@@ -1,0 +1,24 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+
+# Virtual environments
+.venv
+
+# Generated artifacts
+mlruns/
+mlflow.db*
+
+# API credentials and local response caches
+.env
+.env.*
+!.env.example
+
+# Local IDE and OS files
+.idea/
+.DS_Store
