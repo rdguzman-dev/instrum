@@ -1,0 +1,29 @@
+{
+  "approval_issue": "https://github.com/rdguzman-dev/instrum/issues/2",
+  "approved_by": "Ricardo D. Guzman (@rdguzman-dev)",
+  "approved_on": "2027-01-02",
+  "approved_on_utc": "2027-01-02T17:50:41Z",
+  "approval_basis": "Developer directed the agent to approve the instrument-type normalization table for issue #2 and recorded this decision before any training; the developer also directed that fx/processed sound, Main System, and scratches be excluded from normalized type counting, while keeping male speaker and sampler as types.",
+  "before_training": true,
+  "decisions": {
+    "auxiliary_percussion": "Maps to at least two concrete percussion types.",
+    "drums_component": "The component label drums is distinct from drum_kit, drum_machine, and auxiliary percussion.",
+    "excluded_labels": [
+      "Main System",
+      "fx/processed sound",
+      "scratches"
+    ],
+    "fx_processed_sound": "Excluded from normalized type counting because it is not an instrument.",
+    "main_system": "Revised: Main System is excluded from normalized type counting as a capture-system label, not an instrument.",
+    "retained_labels": "male speaker remains an individual vocal type and sampler remains an instrument type.",
+    "scratches": "Excluded from normalized type counting; performance sound, not an instrument.",
+    "sections": "String, brass, and horn sections map to at least two types; single-instrument sections map to one type.",
+    "unknown_other": "Any unmapped label contributes one shared other type per stem."
+  },
+  "schema_version": "1",
+  "status": "approved",
+  "table_file": "v1.tsv",
+  "table_sha256": "f4b9bb108bd62b1421f752595f7ab70fcdb297a7d69ba96778add9493484868e",
+  "table_version": "1",
+  "training_runs_at_approval": 0
+}
