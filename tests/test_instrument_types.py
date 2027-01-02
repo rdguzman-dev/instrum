@@ -39,7 +39,9 @@ def test_versioned_table_covers_every_inventory_label():
     assert DEFAULT_TABLE_PATH.name == "v1.tsv"
     assert len(raw_labels) == len(set(raw_labels))
     assert set(raw_labels) >= _inventory_labels()
-    assert all(rule.normalized_types for rule in rules)
+    assert {
+        rule.raw_label for rule in rules if not rule.normalized_types
+    } == {"fx/processed sound"}
     assert table == {rule.raw_label: rule.normalized_types for rule in rules}
 
 
@@ -135,6 +137,20 @@ def test_vocal_labels_and_repeated_or_multi_type_examples():
     )
     assert count_normalized_types(["piano", "piano"], table) == 1
     assert count_normalized_types(["male singer", "vocalists"], table) == 2
+
+
+def test_fx_label_is_excluded_from_normalized_type_counting():
+    table = read_type_table()
+
+    assert table["fx/processed sound"] == frozenset()
+    assert normalize_stem_labels(["fx/processed sound"], table) == frozenset()
+    assert count_normalized_types(["fx/processed sound"], table) == 0
+    assert normalize_stem_labels(
+        ["fx/processed sound", "clean electric guitar"], table
+    ) == frozenset({"electric_guitar"})
+    assert normalize_stem_labels(
+        ["fx/processed sound", "fx/processed sound"], table
+    ) == frozenset()
 
 
 def test_main_system_and_unknown_labels_contribute_one_other_type():

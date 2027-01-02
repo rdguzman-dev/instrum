@@ -2,12 +2,16 @@
   "approval_issue": "https://github.com/rdguzman-dev/instrum/issues/2",
   "approved_by": "Ricardo D. Guzman (@rdguzman-dev)",
   "approved_on": "2027-01-02",
-  "approved_on_utc": "2027-01-02T17:26:58Z",
-  "approval_basis": "Developer directed the agent to approve the instrument-type normalization table for issue #2 and recorded this decision before any training.",
+  "approved_on_utc": "2027-01-02T17:49:37Z",
+  "approval_basis": "Developer directed the agent to approve the instrument-type normalization table for issue #2 and recorded this decision before any training; the developer also directed that fx/processed sound be excluded from normalized type counting.",
   "before_training": true,
   "decisions": {
     "auxiliary_percussion": "Maps to at least two concrete percussion types.",
     "drums_component": "The component label drums is distinct from drum_kit, drum_machine, and auxiliary percussion.",
+    "excluded_labels": [
+      "fx/processed sound"
+    ],
+    "fx_processed_sound": "Excluded from normalized type counting because it is not an instrument.",
     "main_system": "Confirmed: Main System maps to the single normalized type other; it is neither ignored nor treated as a concrete instrument.",
     "sections": "String, brass, and horn sections map to at least two types; single-instrument sections map to one type.",
     "unknown_other": "Any unmapped label contributes one shared other type per stem."
@@ -15,7 +19,7 @@
   "schema_version": "1",
   "status": "approved",
   "table_file": "v1.tsv",
-  "table_sha256": "c6a5fe8f2e5d877f1df8f8c115c85774c7b0793dff8c053076f468582ae350c4",
+  "table_sha256": "51d5abb14ba2948a6c6bf7b479f354584a82a37c7ff457d9aac1a7419c218345",
   "table_version": "1",
   "training_runs_at_approval": 0
 }

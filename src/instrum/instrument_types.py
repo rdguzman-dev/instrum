@@ -33,10 +33,6 @@ def read_type_table(path: Path = DEFAULT_TABLE_PATH) -> dict[str, frozenset[str]
             raise ValueError(
                 f"duplicate raw label {rule.raw_label!r} in {path}"
             )
-        if not rule.normalized_types:
-            raise ValueError(
-                f"empty normalized type set for {rule.raw_label!r}"
-            )
         table[rule.raw_label] = rule.normalized_types
     return table
 
@@ -67,8 +63,9 @@ def normalize_stem_labels(
 ) -> frozenset[str]:
     """Return one normalized type set for a stem's MedleyDB labels.
 
-    Unmapped labels contribute a single shared `other` type, so a stem can
-    never accumulate more than one unknown/other type.
+    Explicitly excluded labels contribute no type. Unmapped labels contribute
+    a single shared `other` type, so a stem can never accumulate more than one
+    unknown/other type.
     """
     rules = table if table is not None else read_type_table()
     normalized: set[str] = set()

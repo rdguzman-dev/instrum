@@ -39,7 +39,7 @@ flute	flute
 flute section	flute	single-instrument section maps to one type
 french horn	french_horn	
 french horn section	french_horn	single-instrument section maps to one type
-fx/processed sound	fx	
+fx/processed sound		excluded: not an instrument; contributes no normalized type
 glockenspiel	glockenspiel	
 gong	gong	
 gu	gu	

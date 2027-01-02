@@ -2,8 +2,8 @@
 
 `v1.tsv` is the versioned MedleyDB-label-to-normalized-type-set table required
 before source labels, clip labels, and training runs. It maps every instrument
-label used by the committed MedleyDB 2.0 inventory to a non-empty set of
-normalized instrument types.
+label used by the committed MedleyDB 2.0 inventory to a normalized instrument
+type set, or marks non-instrument labels as excluded from counting.
 
 ## Table format
 
@@ -11,8 +11,9 @@ The TSV has one row per raw label:
 
 - `raw_label`: exact MedleyDB instrument or component label.
 - `normalized_types`: pipe-separated normalized types; repeated ordinary types
-  are counted once per stem.
-- `notes`: why a label is grouped, aliased, or mapped to `other`.
+  are counted once per stem. An empty cell explicitly excludes the label from
+  normalized type counting.
+- `notes`: why a label is grouped, aliased, excluded, or mapped to `other`.
 
 `v1.tsv` also includes the explicit aliases `choir` (maps like `vocalists`) and
 `drum kit` (maps like `drum set`), plus the MedleyDB component label `drums`.
@@ -37,6 +38,8 @@ can never have more than one unknown/other type.
 - `vocalists` and `choir` map to the single type `vocal_ensemble`, while
   `female singer`, `male singer`, `male rapper`, and `male speaker` remain
   separate individual vocal types.
+- `fx/processed sound` is not an instrument and is excluded from normalized
+  type counting: its stems contribute no normalized type.
 - `Main System` is a capture-system label, not a concrete instrument. It maps
   to the single type `other` and is never ignored.
 - Any unmapped label falls back to the single type `other`.
