@@ -1,0 +1,88 @@
+raw_label	normalized_types	notes
+accordion	accordion	
+acoustic guitar	acoustic_guitar	kept distinct from electric guitar
+alto saxophone	alto_saxophone	
+auxiliary percussion	claps|shaker|tambourine	unspecified percussion group; at least two normalized types
+bamboo flute	bamboo_flute	
+banjo	banjo	
+baritone saxophone	baritone_saxophone	
+bass clarinet	bass_clarinet	
+bass drum	bass_drum	
+bassoon	bassoon	
+bongo	bongo	
+brass section	french_horn|trombone|trumpet|tuba	grouped section; at least two normalized types
+castanet	castanet	
+cello	cello	
+cello section	cello	single-instrument section maps to one type
+chimes	chimes	
+choir	vocal_ensemble	alias of vocalists; vocal ensemble is one type
+claps	claps	
+clarinet	clarinet	
+clarinet section	clarinet	single-instrument section maps to one type
+clean electric guitar	electric_guitar	collapsed with distorted electric guitar
+cymbal	cymbal	
+darbuka	darbuka	
+distorted electric guitar	electric_guitar	collapsed with clean electric guitar
+dizi	dizi	
+double bass	double_bass	
+doumbek	doumbek	
+drum kit	drum_kit	alias of drum set
+drum machine	drum_machine	distinct from drum kit and auxiliary percussion
+drum set	drum_kit	distinct from generic drums, drum machine, and auxiliary percussion
+drums	drums	MedleyDB component label; distinct from drum kit and drum machine
+electric bass	electric_bass	
+electric piano	electric_piano	
+electronic organ	electronic_organ	
+erhu	erhu	
+female singer	female_singer	individual vocal type, separate from vocal ensemble
+flute	flute	
+flute section	flute	single-instrument section maps to one type
+french horn	french_horn	
+french horn section	french_horn	single-instrument section maps to one type
+fx/processed sound	fx	
+glockenspiel	glockenspiel	
+gong	gong	
+gu	gu	
+guzheng	guzheng	
+harmonica	harmonica	
+harp	harp	
+horn section	french_horn|trombone|trumpet	grouped section; at least two normalized types
+kick drum	kick_drum	individual percussion type
+lap steel guitar	lap_steel_guitar	
+liuqin	liuqin	
+Main System	other	capture-system label; one other type per stem, never ignored
+male rapper	male_rapper	individual vocal type, separate from vocal ensemble
+male singer	male_singer	individual vocal type, separate from vocal ensemble
+male speaker	male_speaker	individual vocal type, separate from vocal ensemble
+mandolin	mandolin	
+melodica	melodica	
+oboe	oboe	
+oud	oud	
+piano	piano	
+piccolo	piccolo	
+sampler	sampler	
+scratches	scratches	
+shaker	shaker	
+snare drum	snare_drum	individual percussion type
+soprano saxophone	soprano_saxophone	
+string section	cello|double_bass|viola|violin	grouped section; at least two normalized types
+synthesizer	synthesizer	
+tabla	tabla	
+tack piano	tack_piano	
+tambourine	tambourine	
+tenor saxophone	tenor_saxophone	
+timpani	timpani	
+toms	toms	individual percussion type
+trombone	trombone	
+trombone section	trombone	single-instrument section maps to one type
+trumpet	trumpet	
+trumpet section	trumpet	single-instrument section maps to one type
+tuba	tuba	
+vibraphone	vibraphone	
+viola	viola	
+viola section	viola	single-instrument section maps to one type
+violin	violin	
+violin section	violin	single-instrument section maps to one type
+vocalists	vocal_ensemble	vocal ensemble is one type
+yangqin	yangqin	
+zhongruan	zhongruan	
