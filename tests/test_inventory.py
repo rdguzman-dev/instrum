@@ -249,6 +249,17 @@ def test_committed_medleydb2_inventory_artifact():
     assert all(not record.is_partial_mix for record in records)
     assert all(record.primary_artist for record in records)
     assert all(record.filename for record in records)
+    assert sum(record.audio_status == "available" for record in records) == 1479
+    unreadable = [
+        record for record in records if record.audio_status != "available"
+    ]
+    assert [record.source_id for record in unreadable] == ["AimeeNorwich_Child"]
+    assert unreadable[0].audio_status == "unreadable"
+    assert "RIFF" in unreadable[0].audio_reason
     assert provenance["schema_version"] == "1"
     assert provenance["population"]["sources"] == 1480
     assert provenance["population"]["tracks"] == 196
+    assert provenance["population"]["by_audio_status"] == {
+        "available": 1479,
+        "unreadable": 1,
+    }

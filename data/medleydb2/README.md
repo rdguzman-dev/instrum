@@ -30,7 +30,7 @@ The TSV has one row per source with `schema_version` `1`:
 - `audio_status`: `available`, `unavailable`, or `unreadable`.
 - `audio_reason`: machine-readable reason for a non-available status.
 
-## Partial mixes and unavailable audio
+## Partial mixes
 
 The MedleyDB 2.0 metadata defines full mixes and individual stems. Generated
 subset ("partial") mixes are excluded from the MVP; any partial-mix audio file
@@ -38,10 +38,14 @@ discovered under the audio root is still explicitly recorded with
 `source_type=partial_mix`, `is_partial_mix=true`, and `mvp_included=false`
 rather than dropped.
 
-At generation time no MedleyDB audio tree was available, so every source is
-explicitly recorded as `unavailable` with reason `audio_root_not_configured`.
-When the audio is available, regenerate the artifact to record per-source
-availability and readability:
+## Audio availability
+
+All 1,480 required audio files were verified against the released
+`MedleyDB_V1.tar.gz` and `MedleyDB_V2.tar.gz` archives. Of these, 1,479 are
+readable WAV files. `AimeeNorwich_Child/AimeeNorwich_Child_MIX.wav` is recorded
+as `unreadable` because it contains M4A data despite its `.wav` extension.
+
+To regenerate the artifact against an extracted audio tree, use:
 
 ```bash
 uv run python -m instrum.inventory \

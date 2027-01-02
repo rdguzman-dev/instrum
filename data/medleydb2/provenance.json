@@ -1,5 +1,5 @@
 {
-  "audio_root": null,
+  "audio_root": ".medleydb-audio-tmp",
   "dataset_versions": [
     "V1",
     "V2"
@@ -13,7 +13,8 @@
   },
   "population": {
     "by_audio_status": {
-      "unavailable": 1480
+      "available": 1479,
+      "unreadable": 1
     },
     "by_dataset_version": {
       "V1": 978,
