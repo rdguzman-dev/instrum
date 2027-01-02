@@ -1,0 +1,21 @@
+# Versioned foundation configuration for reproducible MVP runs.
+# Relative paths resolve from the repository root; environment overrides are
+# documented in docs/configuration.md.
+schema_version: "1"
+
+seeds:
+  base_seed: 42
+  derivation: sha256-v1
+
+artifacts:
+  root: artifacts
+  annotations: annotations.parquet
+  splits: splits
+  runs: runs
+  models: models
+  reports: reports
+
+mlflow:
+  tracking_uri: file:mlruns
+  experiment_name: instrum-mvp
+  artifact_location: mlruns/artifacts

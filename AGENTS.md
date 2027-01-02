@@ -16,6 +16,8 @@ conventions:
 - [Git remotes](docs/git/remotes.md)
 - [Working style](docs/working-style.md)
 - [Dependencies](docs/dependencies.md)
+- [Configuration](docs/configuration.md)
+- [Reproducibility](docs/reproducibility.md)
 
 Consult all applicable documents, not just the one most directly related to the
 task.
