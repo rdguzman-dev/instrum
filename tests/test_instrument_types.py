@@ -41,7 +41,7 @@ def test_versioned_table_covers_every_inventory_label():
     assert set(raw_labels) >= _inventory_labels()
     assert {
         rule.raw_label for rule in rules if not rule.normalized_types
-    } == {"fx/processed sound"}
+    } == {"Main System", "fx/processed sound", "scratches"}
     assert table == {rule.raw_label: rule.normalized_types for rule in rules}
 
 
@@ -139,24 +139,27 @@ def test_vocal_labels_and_repeated_or_multi_type_examples():
     assert count_normalized_types(["male singer", "vocalists"], table) == 2
 
 
-def test_fx_label_is_excluded_from_normalized_type_counting():
+def test_non_instrument_labels_are_excluded_from_type_counting():
     table = read_type_table()
 
-    assert table["fx/processed sound"] == frozenset()
-    assert normalize_stem_labels(["fx/processed sound"], table) == frozenset()
-    assert count_normalized_types(["fx/processed sound"], table) == 0
+    for raw_label in ("fx/processed sound", "Main System", "scratches"):
+        assert table[raw_label] == frozenset()
+        assert normalize_stem_labels([raw_label], table) == frozenset()
+        assert count_normalized_types([raw_label], table) == 0
     assert normalize_stem_labels(
         ["fx/processed sound", "clean electric guitar"], table
     ) == frozenset({"electric_guitar"})
+    assert normalize_stem_labels(["Main System", "piano"], table) == frozenset(
+        {"piano"}
+    )
     assert normalize_stem_labels(
-        ["fx/processed sound", "fx/processed sound"], table
-    ) == frozenset()
+        ["scratches", "drum kit", "male speaker", "sampler"], table
+    ) == frozenset({"drum_kit", "male_speaker", "sampler"})
 
 
-def test_main_system_and_unknown_labels_contribute_one_other_type():
+def test_unknown_labels_contribute_one_other_type():
     table = read_type_table()
 
-    assert table["Main System"] == frozenset({UNKNOWN_TYPE})
     assert normalize_stem_labels([], table) == frozenset()
     assert normalize_stem_labels(["unmapped instrument"], table) == frozenset(
         {UNKNOWN_TYPE}
@@ -184,4 +187,9 @@ def test_approval_record_is_explicit_versioned_and_predates_training():
         table_path.read_bytes()
     ).hexdigest()
     assert "Main System" in approval["decisions"]["main_system"]
-    assert "other" in approval["decisions"]["main_system"]
+    assert "excluded" in approval["decisions"]["main_system"]
+    assert set(approval["decisions"]["excluded_labels"]) == {
+        "Main System",
+        "fx/processed sound",
+        "scratches",
+    }

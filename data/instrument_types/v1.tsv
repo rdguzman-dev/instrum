@@ -50,7 +50,7 @@ horn section	french_horn|trombone|trumpet	grouped section; at least two normaliz
 kick drum	kick_drum	individual percussion type
 lap steel guitar	lap_steel_guitar	
 liuqin	liuqin	
-Main System	other	capture-system label; one other type per stem, never ignored
+Main System		excluded: capture-system label, not an instrument
 male rapper	male_rapper	individual vocal type, separate from vocal ensemble
 male singer	male_singer	individual vocal type, separate from vocal ensemble
 male speaker	male_speaker	individual vocal type, separate from vocal ensemble
@@ -61,7 +61,7 @@ oud	oud
 piano	piano	
 piccolo	piccolo	
 sampler	sampler	
-scratches	scratches	
+scratches		excluded: performance sound, not an instrument
 shaker	shaker	
 snare drum	snare_drum	individual percussion type
 soprano saxophone	soprano_saxophone	

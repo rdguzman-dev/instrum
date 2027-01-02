@@ -38,11 +38,12 @@ can never have more than one unknown/other type.
 - `vocalists` and `choir` map to the single type `vocal_ensemble`, while
   `female singer`, `male singer`, `male rapper`, and `male speaker` remain
   separate individual vocal types.
-- `fx/processed sound` is not an instrument and is excluded from normalized
-  type counting: its stems contribute no normalized type.
-- `Main System` is a capture-system label, not a concrete instrument. It maps
-  to the single type `other` and is never ignored.
-- Any unmapped label falls back to the single type `other`.
+- `fx/processed sound`, `Main System`, and `scratches` are not instruments
+  and are excluded from normalized type counting: their stems contribute no
+  normalized type.
+- `Main System` is a capture-system label; it is excluded rather than mapped to
+  `other` or ignored implicitly.
+- Any unmapped label still falls back to the single type `other`.
 
 ## Approval record
 
